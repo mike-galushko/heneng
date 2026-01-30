@@ -1,0 +1,6 @@
+@Heneng.WebApiUrl = http://localhost:5254
+
+GET {{Heneng.WebApiUrl}}/products/
+Accept: application/json
+
+###

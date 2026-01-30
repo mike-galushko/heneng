@@ -1,0 +1,50 @@
+name: heneng
+
+# Описываем секреты, которые будут доступны в сервисах в папке /run/secrets/
+services:
+  heneng_site:
+    build:
+      dockerfile: Dockerfile
+      context: ../src/heneng-site/
+    container_name: heneng_site
+    hostname: heneng_site
+    image: heneng_site
+    restart: always
+    shm_size: 128mb # Shared memory limit when using docker-compose
+    # ports:
+      # exposed:internal
+      # - 1080:80
+    networks:
+      - gmike_network
+    stdin_open: true
+    tty: true
+
+  heneng_api:
+    build:
+      dockerfile: Dockerfile
+      context: ../src/heneng-api/
+    container_name: heneng_api
+    hostname: heneng_api
+    image: heneng_api
+    restart: always
+    shm_size: 128mb # Shared memory limit when using docker-compose
+    # ports:
+    #   # exposed:internal
+    #   - 5580:80
+    environment:
+      CONNECTIONSTRINGS__HENENG: $API_CONNECTION_STRING_HENENG
+      ASPNETCORE_URLS: http://+:80
+    volumes:
+      - images-data:/App/wwwroot/images
+    networks:
+      - gmike_network
+
+volumes:
+    images-data:
+      external: true
+      name: heneng_images
+
+networks:
+  gmike_network:
+    name: gmike_network
+    external: true

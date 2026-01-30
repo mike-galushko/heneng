@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /
+
+User-agent: Yandex
+Allow: /$
+Allow: /products
+Allow: /details
+Allow: /about
+Allow: /contacts
+Host: https://heneng.ru/
+Sitemap: https://heneng.ru/sitemap.xml
